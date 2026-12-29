@@ -6,11 +6,11 @@
 # lookup resolved the parent VM's runtime extId -> the dependent SerialPort is now coupled.
 apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: SerialPort
-metadata: {name: {{ .Values.vm.name }}-sp, namespace: {{ $ns }}}
+metadata: {name: {{ printf "%s-sp" .Values.vm.name | quote }}, namespace: {{ $ns | quote }}}
 spec:
-  configurationRef: {name: {{ .Values.configuration.name }}, namespace: {{ $ns }}}
+  configurationRef: {name: {{ .Values.configuration.name | quote }}, namespace: {{ $ns | quote }}}
   vmExtId: {{ $ext | quote }}                  # <-- coupled from the sibling Vm CR via lookup
-  index: {{ .Values.child.serialPortIndex }}
+  index: {{ .Values.child.serialPortIndex | int }}
   isConnected: false
 {{- else }}
 # parent VM extId not yet available; SerialPort deferred to a later reconcile (lookup empty).

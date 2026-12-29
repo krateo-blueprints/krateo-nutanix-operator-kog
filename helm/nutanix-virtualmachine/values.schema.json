@@ -21,14 +21,16 @@
         "name": {
           "type": "string",
           "title": "Configuration name",
-          "description": "Name of the VmConfiguration resource.",
-          "default": "nutanix-pc"
+          "description": "Name of the VmConfiguration resource. Lower-case letters, digits and hyphens.",
+          "default": "nutanix-pc",
+          "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$"
         },
         "namespace": {
           "type": "string",
           "title": "Configuration namespace",
-          "description": "Namespace for the VmConfiguration and the Vm resource.",
-          "default": "nutanix-system"
+          "description": "Namespace for the VmConfiguration and the Vm resource. Lower-case letters, digits and hyphens.",
+          "default": "nutanix-system",
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
         },
         "authSecret": {
           "type": "object",
@@ -38,14 +40,16 @@
             "name": {
               "type": "string",
               "title": "Auth secret name",
-              "description": "Name of the Secret with the Prism Central username/password.",
-              "default": "nutanix-pc-auth"
+              "description": "Name of the Secret with the Prism Central username/password. Lower-case letters, digits and hyphens.",
+              "default": "nutanix-pc-auth",
+              "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$"
             },
             "namespace": {
               "type": "string",
               "title": "Auth secret namespace",
-              "description": "Namespace of the auth Secret.",
-              "default": "nutanix-system"
+              "description": "Namespace of the auth Secret. Lower-case letters, digits and hyphens.",
+              "default": "nutanix-system",
+              "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
             }
           }
         }
@@ -62,8 +66,9 @@
         "name": {
           "type": "string",
           "title": "VM name",
-          "description": "Name of the virtual machine (also used as the Vm resource name).",
-          "default": "krateo-bp-vm"
+          "description": "Name of the virtual machine (also used as the Vm resource name). Lower-case letters, digits and hyphens.",
+          "default": "krateo-bp-vm",
+          "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$"
         },
         "description": {
           "type": "string",

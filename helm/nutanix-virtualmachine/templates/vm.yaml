@@ -5,31 +5,31 @@
 apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: VmConfiguration
 metadata:
-  name: {{ .Values.configuration.name }}
-  namespace: {{ .Values.configuration.namespace }}
+  name: {{ .Values.configuration.name | quote }}
+  namespace: {{ .Values.configuration.namespace | quote }}
 spec:
   authentication:
     basic:
       usernameRef:
-        name: {{ .Values.configuration.authSecret.name }}
-        namespace: {{ .Values.configuration.authSecret.namespace }}
+        name: {{ .Values.configuration.authSecret.name | quote }}
+        namespace: {{ .Values.configuration.authSecret.namespace | quote }}
         key: username
       passwordRef:
-        name: {{ .Values.configuration.authSecret.name }}
-        namespace: {{ .Values.configuration.authSecret.namespace }}
+        name: {{ .Values.configuration.authSecret.name | quote }}
+        namespace: {{ .Values.configuration.authSecret.namespace | quote }}
         key: password
 ---
 {{- end }}
 apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: Vm
 metadata:
-  name: {{ .Values.vm.name }}
-  namespace: {{ .Values.configuration.namespace }}
+  name: {{ .Values.vm.name | quote }}
+  namespace: {{ .Values.configuration.namespace | quote }}
 spec:
   configurationRef:
-    name: {{ .Values.configuration.name }}
-    namespace: {{ .Values.configuration.namespace }}
-  name: {{ .Values.vm.name }}
+    name: {{ .Values.configuration.name | quote }}
+    namespace: {{ .Values.configuration.namespace | quote }}
+  name: {{ .Values.vm.name | quote }}
   description: {{ .Values.vm.description | quote }}
   # NOTE: no extId (discovered by the controller) and no powerState (rejected on create).
   # Large integers are rendered via `int64`/`int` so Helm doesn't emit scientific
@@ -59,7 +59,7 @@ spec:
           extId: {{ . | quote }}
         {{- end }}
       diskAddress:
-        busType: {{ $bus }}
+        busType: {{ $bus | quote }}
         index: {{ $n }}
     {{- $_ := set $busIndex $bus (add $n 1) }}
     {{- end }}
@@ -68,7 +68,7 @@ spec:
   nics:
     {{- range . }}
     - networkInfo:
-        nicType: {{ .nicType | default "NORMAL_NIC" }}
+        nicType: {{ .nicType | default "NORMAL_NIC" | quote }}
         subnet:
           extId: {{ .subnetExtId | quote }}
     {{- end }}
