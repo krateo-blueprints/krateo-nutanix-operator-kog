@@ -1,29 +1,29 @@
 apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: VmConfiguration
-metadata: {name: {{ .Values.configuration.name }}, namespace: {{ .Values.configuration.namespace }}}
+metadata: {name: {{ .Values.configuration.name | quote }}, namespace: {{ .Values.configuration.namespace | quote }}}
 spec:
   authentication:
     basic:
-      usernameRef: {name: {{ .Values.configuration.authSecret.name }}, namespace: {{ .Values.configuration.authSecret.namespace }}, key: username}
-      passwordRef: {name: {{ .Values.configuration.authSecret.name }}, namespace: {{ .Values.configuration.authSecret.namespace }}, key: password}
+      usernameRef: {name: {{ .Values.configuration.authSecret.name | quote }}, namespace: {{ .Values.configuration.authSecret.namespace | quote }}, key: username}
+      passwordRef: {name: {{ .Values.configuration.authSecret.name | quote }}, namespace: {{ .Values.configuration.authSecret.namespace | quote }}, key: password}
 ---
 apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: Vm
-metadata: {name: {{ .Values.vm.name }}, namespace: {{ .Values.configuration.namespace }}}
+metadata: {name: {{ .Values.vm.name | quote }}, namespace: {{ .Values.configuration.namespace | quote }}}
 spec:
-  configurationRef: {name: {{ .Values.configuration.name }}, namespace: {{ .Values.configuration.namespace }}}
-  name: {{ .Values.vm.name }}
-  numSockets: {{ .Values.vm.numSockets }}
-  numCoresPerSocket: {{ .Values.vm.numCoresPerSocket }}
-  memorySizeBytes: {{ .Values.vm.memorySizeBytes }}
+  configurationRef: {name: {{ .Values.configuration.name | quote }}, namespace: {{ .Values.configuration.namespace | quote }}}
+  name: {{ .Values.vm.name | quote }}
+  numSockets: {{ .Values.vm.numSockets | int }}
+  numCoresPerSocket: {{ .Values.vm.numCoresPerSocket | int }}
+  memorySizeBytes: {{ .Values.vm.memorySizeBytes | int64 }}
   cluster: {extId: {{ .Values.vm.clusterExtId | quote }}}
 ---
 # Each KOG kind has its own typed <Kind>Configuration; the SerialPort needs one too.
 apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: SerialPortConfiguration
-metadata: {name: {{ .Values.configuration.name }}, namespace: {{ .Values.configuration.namespace }}}
+metadata: {name: {{ .Values.configuration.name | quote }}, namespace: {{ .Values.configuration.namespace | quote }}}
 spec:
   authentication:
     basic:
-      usernameRef: {name: {{ .Values.configuration.authSecret.name }}, namespace: {{ .Values.configuration.authSecret.namespace }}, key: username}
-      passwordRef: {name: {{ .Values.configuration.authSecret.name }}, namespace: {{ .Values.configuration.authSecret.namespace }}, key: password}
+      usernameRef: {name: {{ .Values.configuration.authSecret.name | quote }}, namespace: {{ .Values.configuration.authSecret.namespace | quote }}, key: username}
+      passwordRef: {name: {{ .Values.configuration.authSecret.name | quote }}, namespace: {{ .Values.configuration.authSecret.namespace | quote }}, key: password}
