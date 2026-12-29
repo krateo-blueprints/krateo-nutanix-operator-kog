@@ -6,17 +6,17 @@ apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: VmConfiguration
 metadata:
   name: {{ .Values.configuration.name | quote }}
-  namespace: {{ .Values.configuration.namespace | quote }}
+  namespace: {{ with .Values.configuration.namespace }}{{ . | quote }}{{ end }}
 spec:
   authentication:
     basic:
       usernameRef:
         name: {{ .Values.configuration.authSecret.name | quote }}
-        namespace: {{ .Values.configuration.authSecret.namespace | quote }}
+        namespace: {{ with .Values.configuration.authSecret.namespace }}{{ . | quote }}{{ end }}
         key: username
       passwordRef:
         name: {{ .Values.configuration.authSecret.name | quote }}
-        namespace: {{ .Values.configuration.authSecret.namespace | quote }}
+        namespace: {{ with .Values.configuration.authSecret.namespace }}{{ . | quote }}{{ end }}
         key: password
 ---
 {{- end }}
@@ -24,11 +24,11 @@ apiVersion: vmm.nutanix.krateo.io/v1alpha1
 kind: Vm
 metadata:
   name: {{ .Values.vm.name | quote }}
-  namespace: {{ .Values.configuration.namespace | quote }}
+  namespace: {{ with .Values.configuration.namespace }}{{ . | quote }}{{ end }}
 spec:
   configurationRef:
     name: {{ .Values.configuration.name | quote }}
-    namespace: {{ .Values.configuration.namespace | quote }}
+    namespace: {{ with .Values.configuration.namespace }}{{ . | quote }}{{ end }}
   name: {{ .Values.vm.name | quote }}
   description: {{ .Values.vm.description | quote }}
   # NOTE: no extId (discovered by the controller) and no powerState (rejected on create).
