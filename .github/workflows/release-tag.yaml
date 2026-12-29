@@ -42,6 +42,8 @@ jobs:
     needs:
       - release-preflight
     runs-on: ubuntu-latest
+    outputs:
+      blueprint: ${{ steps.blueprint.outputs.published }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -171,3 +173,32 @@ jobs:
             fi
           done < /tmp/charts.txt
           exit 0   # warn, don't block: visibility is a one-time manual step per package
+
+      # nutanix-virtualmachine is the chart that people order, so the public blueprints index lists it too. The other
+      # charts here stay in the registry only.
+      - name: Was nutanix-virtualmachine released?
+        id: blueprint
+        run: |
+          if [ -f "/tmp/pkg/nutanix-virtualmachine-${VERSION}.tgz" ]; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload it for the publisher
+        if: steps.blueprint.outputs.published == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: charts-dist
+          path: /tmp/pkg/nutanix-virtualmachine-*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-blueprint:
+    needs: release
+    if: needs.release.outputs.blueprint == 'true'
+    uses: krateo-blueprints/charts/.github/workflows/publish-chart.yaml@b93c2a34f240cbc85e9e3f22e7c8df7d89eba74c # 1.15.2
+    permissions:
+      contents: read
+    with:
+      source_repo: ${{ github.repository }}
+      git_tag: ${{ github.ref_name }}
+      channel: blueprints
+    secrets:
+      PUBLISH_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
