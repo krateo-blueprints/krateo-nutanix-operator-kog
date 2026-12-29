@@ -30,7 +30,7 @@
           "title": "Configuration namespace",
           "description": "Namespace for the VmConfiguration and the Vm resource. Lower-case letters, digits and hyphens.",
           "default": "nutanix-system",
-          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          "pattern": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?)?$"
         },
         "authSecret": {
           "type": "object",
@@ -49,7 +49,7 @@
               "title": "Auth secret namespace",
               "description": "Namespace of the auth Secret. Lower-case letters, digits and hyphens.",
               "default": "nutanix-system",
-              "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+              "pattern": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?)?$"
             }
           }
         }
